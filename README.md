@@ -1,8 +1,8 @@
 # Drive Name Fixer
 
-A small Mac app that finds file and folder names that can cause trouble on exFAT drives or Windows, and helps you fix them one at a time.
+Ever had a copy fail because of a question mark in a song title? Drive Name Fixer checks a folder or whole drive before you copy it to an exFAT drive, USB stick or Windows PC. It finds characters that aren't allowed, names that clash, and names or folder paths that are too long.
 
-Useful before copying music, photos or projects to an exFAT drive, a USB stick or a Windows PC.
+You see each problem with a suggested new name, then approve it, edit it or skip it. It never deletes files or renames over an existing one, and you can undo your changes. No accounts, no cloud, no tracking.
 
 ## What it finds
 
