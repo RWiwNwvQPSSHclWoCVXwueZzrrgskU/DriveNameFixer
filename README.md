@@ -1,6 +1,8 @@
-# Drive Name Fixer
+# Name Fixer
 
-Ever had a copy fail because of a question mark in a song title? Drive Name Fixer checks a folder or whole drive before you copy it to an exFAT drive, USB stick or Windows PC. It finds characters that aren't allowed, names that clash, and names or folder paths that are too long.
+Formerly called Drive Name Fixer.
+
+Ever had a copy fail because of a question mark in a song title? Name Fixer checks a folder or whole drive before you copy it to an exFAT drive, USB stick or Windows PC. It finds characters that aren't allowed, names that clash, and names or folder paths that are too long.
 
 You see each problem with a suggested new name, then approve it, edit it or skip it. It never deletes files or renames over an existing one, and you can undo your changes. No accounts, no cloud, no tracking.
 
@@ -22,13 +24,13 @@ The Windows checks can be turned off.
 
 Nothing is renamed until you approve it, one item at a time. The app never deletes files and never renames over an existing one. **Undo Last Rename** steps back through your changes while the app is open.
 
-Each rename is recorded in `~/Library/Logs/DriveNameFixer.log`.
+Each rename is recorded in `~/Library/Logs/NameFixer.log`.
 
 It does not look inside apps and libraries (such as `.app` or `.photoslibrary`), where a rename could break them.
 
 ## Install
 
-Download `Drive.Name.Fixer.zip` from the [latest release](https://github.com/RWiwNwvQPSSHclWoCVXwueZzrrgskU/DriveNameFixer/releases/latest), unzip it, and move `Drive Name Fixer.app` to your Applications folder. Needs macOS 13 or later.
+Download `Name.Fixer.zip` from the [latest release](https://github.com/RWiwNwvQPSSHclWoCVXwueZzrrgskU/DriveNameFixer/releases/latest), unzip it, and move `Name Fixer.app` to your Applications folder. Needs macOS 13 or later.
 
 ### Opening it the first time
 

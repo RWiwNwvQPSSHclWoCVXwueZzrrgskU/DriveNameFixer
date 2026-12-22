@@ -7,7 +7,7 @@ import AppKit
 struct NameFixerApp: App {
     @StateObject private var model = Model()
     var body: some Scene {
-        WindowGroup("Drive Name Fixer") {
+        WindowGroup("Name Fixer") {
             ContentView().environmentObject(model).frame(minWidth: 860, minHeight: 540)
         }
     }
@@ -42,7 +42,7 @@ final class Model: ObservableObject {
     @Published var packages = 0
     @Published var cooling = false      // brief pause so a double-click cannot approve two items
 
-    let logURL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/DriveNameFixer.log")
+    let logURL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/NameFixer.log")
 
     var current: Item? { pending.first { $0.id == selection } }
 

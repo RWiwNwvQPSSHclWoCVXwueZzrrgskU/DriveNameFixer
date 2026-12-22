@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds "Drive Name Fixer.app" (and Drive Name Fixer.zip for sharing) next to this script.
+# Builds "Name Fixer.app" (and Name Fixer.zip for sharing) next to this script.
 # Needs the Xcode command line tools: xcode-select --install
 #
 # Add --no-open to build without opening the app afterwards.
@@ -7,11 +7,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-APP_NAME="Drive Name Fixer"
-EXEC_NAME="DriveNameFixer"
-BUNDLE_ID="local.drive-name-fixer"
+APP_NAME="Name Fixer"
+EXEC_NAME="NameFixer"
+BUNDLE_ID="local.name-fixer"
 SOURCES=(Core.swift App.swift)
-VERSION="1.0"
+VERSION="1.1"
 MIN_MACOS="13.0"
 ARCHS=(arm64 x86_64)
 
