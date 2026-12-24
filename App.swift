@@ -37,6 +37,7 @@ final class Model: ObservableObject {
     @Published var scanning = false
     @Published var counted = 0
     @Published var error: String?
+    @Published var undoElsewhere: Change?   // waiting for a yes, because it is in another folder
     @Published var options = Options()      // what the next scan will use
     @Published var scanned = Options()      // what the current results were made with
     @Published var packages = 0
@@ -157,9 +158,15 @@ final class Model: ObservableObject {
         selection = folder.id
     }
 
-    /// Reverses the most recent rename. Called only by the Undo button.
-    func undo() {
-        guard !cooling, let last = history.last else { return }
+    /// True when a rename was made outside the folder on screen, before another one was chosen.
+    private func isElsewhere(_ change: Change) -> Bool { root.map { !isInside(change.item.parent, $0) } ?? false }
+
+    /// Reverses the most recent rename. Called only by the Undo buttons.
+    /// One that was made in another folder is described first.
+    func undo(evenElsewhere: Bool = false) {
+        guard !cooling, !scanning, let last = history.last else { return }
+        let elsewhere = isElsewhere(last)
+        if elsewhere && !evenElsewhere { undoElsewhere = last; return }
         do {
             try renameItem(parent: last.item.parent, from: last.newName, to: last.item.name)
         } catch {
@@ -167,12 +174,21 @@ final class Model: ObservableObject {
             return
         }
         history.removeLast()
+        log("UNDONE", last.item.parent, last.newName, last.item.name)
+        pause()
+        if elsewhere {                  // it doesn't belong in the list on screen
+            let old = last.item.parent + "/" + last.newName
+            // The folder on screen may be inside the one that just got its old name back.
+            if last.item.isFolder, let root, isInside(root, old) {
+                moveChildren(from: old, to: last.item.path)
+                self.root = last.item.path + root.dropFirst(old.count)
+            }
+            return
+        }
         pending.append(contentsOf: last.solved)
         if last.item.isFolder { moveChildren(from: last.item.parent + "/" + last.newName, to: last.item.path) }
         pending.insert(last.item, at: 0)
         selection = last.item.id
-        log("UNDONE", last.item.parent, last.newName, last.item.name)
-        pause()
     }
 
     private func moveChildren(from old: String, to new: String) {
@@ -225,6 +241,14 @@ struct ContentView: View {
             Text(model.root ?? "").foregroundColor(.secondary).lineLimit(1).truncationMode(.middle)
             Spacer()
             Button("Undo Last Rename") { model.undo() }.disabled(model.history.isEmpty || model.cooling || model.scanning)
+                .alert("Undo a rename in another folder?",
+                       isPresented: Binding(get: { model.undoElsewhere != nil }, set: { if !$0 { model.undoElsewhere = nil } }),
+                       presenting: model.undoElsewhere) { _ in
+                    Button("Undo Rename") { model.undo(evenElsewhere: true) }
+                    Button("Cancel", role: .cancel) { }
+                } message: { change in
+                    Text("\u{201C}\(finderName(change.newName))\u{201D} will be called \u{201C}\(finderName(change.item.name))\u{201D} again, in \(finderName(change.item.parent)).")
+                }
         }
         .padding(12)
     }

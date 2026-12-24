@@ -22,7 +22,7 @@ The Windows checks can be turned off.
 2. Review each item, with a suggested new name you can edit.
 3. Click **Approve Rename** or **Skip**.
 
-Nothing is renamed until you approve it, one item at a time. The app never deletes files and never renames over an existing one. **Undo Last Rename** steps back through your changes while the app is open.
+Nothing is renamed until you approve it, one item at a time. The app never deletes files and never renames over an existing one. **Undo Last Rename** steps back through your changes while the app is open, and asks first if the last one was in a different folder.
 
 Each rename is recorded in `~/Library/Logs/NameFixer.log`.
 
